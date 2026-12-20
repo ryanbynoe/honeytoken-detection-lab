@@ -1,11 +1,3 @@
-
-
-https://github.com/user-attachments/assets/dac95e06-679c-481f-9bca-09b1b8366182
-
-
-
-https://github.com/user-attachments/assets/b7f67336-3bbf-4469-8615-5b32a1999277
-
 # Honeytoken Detection in Active Directory with Wazuh
 
 I planted a fake admin account in my home lab domain, wrote two Wazuh rules that fire the moment anyone touches it, then attacked it from Kali to prove the alert works.
