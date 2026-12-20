@@ -1,0 +1,32 @@
+<!--
+  Honeytoken detection rules for Wazuh.
+  Decoy account: adminbackup (nothing legitimate ever logs into it).
+  Install: Wazuh dashboard > Management > Rules > Manage rules files > Add new rules file,
+  name it honeytoken_rules.xml, paste this in, save, then restart the manager.
+  Change both targetUserName values if your decoy has a different name.
+-->
+<group name="windows,honeytoken,">
+
+  <!-- Any successful logon as the decoy. 60106 = Windows logon success (covers 4624 and 4769). -->
+  <rule id="100120" level="12">
+    <if_sid>60106</if_sid>
+    <field name="win.eventdata.targetUserName">adminbackup</field>
+    <description>Honeytoken: successful logon to decoy account adminbackup from $(win.eventdata.ipAddress)</description>
+    <group>authentication_success,honeytoken,</group>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+  <!-- Any failed logon as the decoy. 60104 = Windows audit failure, 60105 and 60122 = logon failure children. -->
+  <rule id="100121" level="10">
+    <if_sid>60104,60105,60122</if_sid>
+    <field name="win.eventdata.targetUserName">adminbackup</field>
+    <description>Honeytoken: failed logon attempt against decoy account adminbackup</description>
+    <group>authentication_failed,honeytoken,</group>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+</group>
