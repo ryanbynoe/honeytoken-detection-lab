@@ -141,12 +141,6 @@ This part taught me more than the parts that worked.
 - **Sub status `0xC0000064`** means the account name doesn't exist (or, as in my test, the wrong domain was used).
 - **Priority.** One failed logon is normally low priority. On a decoy, confidence is near 100% because nothing legitimate touches it, so it gets triaged as high priority even though it's "just" an attempt.
 
-## Next steps
-
-- **Kerberoast canary.** Give a decoy a fake SPN. Kerberoasting requests a service ticket (event 4769), and in that event the requesting account sits in `TargetUserName` while the roasted account sits in `ServiceName`. So that rule has to match `win.eventdata.serviceName`, not the field used here.
-- **AS-REP roast canary.** A decoy with Kerberos pre-authentication turned off, alerting on event 4768.
-- **Recon tripwire.** A SACL on the decoy object so any LDAP read logs event 4662, catching BloodHound-style enumeration before any logon.
-- **Decoy file.** A tempting file watched by Wazuh file integrity monitoring with who-data, recording which user and process opened it.
 
 ## Repo layout
 
@@ -166,6 +160,5 @@ honeytoken-detection-lab/
 - [Wazuh: Rules syntax](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html)
 - [Wazuh: Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html)
 - [Microsoft: Event 4625, an account failed to log on](https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625)
-- [Microsoft: Event 4769, a Kerberos service ticket was requested](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769)
 - [ManageEngine: Event 4625 status and sub status codes](https://www.manageengine.com/products/active-directory-audit/kb/windows-security-log-event-id-4625.html)
 - [MITRE ATT&CK: T1078 Valid Accounts](https://attack.mitre.org/techniques/T1078/)
