@@ -10,10 +10,6 @@ I planted a fake admin account in my home lab domain, wrote two Wazuh rules that
 
 https://github.com/user-attachments/assets/7e456b1a-ea13-4ffe-9d18-6405eca05363
 
-Full video (2:41):
-
-[<img src="media/thumbnail.jpg" width="280" alt="Wazuh alert firing on the honeytoken account">](https://youtu.be/YOUR_VIDEO_ID)
-
 ## What a honeytoken is
 
 Think of it like a hundred dollar bill left on your desk at work. Everybody knows it's not theirs, so they leave it alone. The one person who pockets it is the one you're looking for.
