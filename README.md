@@ -2,8 +2,8 @@
 
 I planted a fake admin account in my home lab domain, wrote two Wazuh rules that fire the moment anyone touches it, then attacked it from Kali to prove the alert works.
 
-**Stack:** Active Directory · Windows Event Logs · Wazuh · Kali Linux · Proxmox
-**ATT&CK:** [T1078 Valid Accounts](https://attack.mitre.org/techniques/T1078/)
+**Stack:** Active Directory · Windows Event Logs · Wazuh · Kali Linux · Proxmox\
+**ATT&CK:** [T1078 Valid Accounts](https://attack.mitre.org/techniques/T1078/)\
 **Built:** December 2026
 
 ## Demo
